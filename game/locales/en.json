@@ -59,5 +59,9 @@
   "command_center": "COMMAND CENTER",
   "tactical_map": "TACTICAL MAP",
   "unit_display": "UNIT DISPLAY · 12 SLOTS",
-  "orders": "COMMANDS"
+  "orders": "COMMANDS",
+  "no_results": "No matching units",
+  "move_order": "Move",
+  "attack_order": "Attack",
+  "stop_order": "Stop"
 }

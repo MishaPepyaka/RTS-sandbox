@@ -59,5 +59,9 @@
   "command_center": "КОМАНДНЫЙ ЦЕНТР",
   "tactical_map": "ТАКТИЧЕСКАЯ КАРТА",
   "unit_display": "ЮНИТЫ · 12 ЯЧЕЕК",
-  "orders": "ПРИКАЗЫ"
+  "orders": "ПРИКАЗЫ",
+  "no_results": "Юниты не найдены",
+  "move_order": "Двигаться",
+  "attack_order": "Атака",
+  "stop_order": "Стоп"
 }
