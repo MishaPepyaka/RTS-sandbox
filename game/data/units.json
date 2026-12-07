@@ -1,0 +1,8 @@
+{
+  "footman": {"hp":110,"speed":91,"damage":13,"armor":2,"reach":36,"interval":0.9,"projectile":"","air":false,"anti_air":false,"splash":0,"scale":0.8},
+  "grunt": {"hp":150,"speed":84,"damage":18,"armor":0,"reach":40,"interval":1.1,"projectile":"","air":false,"anti_air":false,"splash":0,"scale":0.78},
+  "archer": {"hp":75,"speed":87,"damage":11,"armor":0,"reach":240,"interval":1.05,"projectile":"arrow","air":false,"anti_air":true,"splash":0,"scale":0.9},
+  "axethrower": {"hp":105,"speed":78,"damage":17,"armor":0,"reach":195,"interval":1.35,"projectile":"axe","air":false,"anti_air":true,"splash":0,"scale":1.05},
+  "gryphon": {"hp":240,"speed":115,"damage":28,"armor":1,"reach":225,"interval":1.5,"projectile":"frost","air":true,"anti_air":true,"splash":30,"scale":0.85},
+  "dragon": {"hp":340,"speed":93,"damage":36,"armor":2,"reach":190,"interval":1.8,"projectile":"fire","air":true,"anti_air":true,"splash":60,"scale":0.8}
+}

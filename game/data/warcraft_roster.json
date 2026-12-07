@@ -1,0 +1,427 @@
+[
+  {
+    "id": "wc_dwarves",
+    "entry": 33,
+    "animation": "dwarves",
+    "name_en": "Dwarven demolition squad",
+    "name_ru": "Отряд гномов-подрывников",
+    "role": "melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_sappers",
+    "entry": 34,
+    "animation": "goblin-sappers",
+    "name_en": "Goblin sappers",
+    "name_ru": "Гоблины-подрывники",
+    "role": "melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_eye",
+    "entry": 37,
+    "animation": "eye-of-vision",
+    "name_en": "Eye of Kilrogg",
+    "name_ru": "Око Килрогга",
+    "role": "air_support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_flying_machine",
+    "entry": 38,
+    "animation": "balloon",
+    "name_en": "Gnomish flying machine",
+    "name_ru": "Гномий летательный аппарат",
+    "role": "air_support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_human_transport",
+    "entry": 39,
+    "animation": "human-transport",
+    "name_en": "Human transport",
+    "name_ru": "Транспорт людей",
+    "role": "support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_orc_transport",
+    "entry": 40,
+    "animation": "orc-transport",
+    "name_en": "Orc transport",
+    "name_ru": "Транспорт орков",
+    "role": "support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_battleship",
+    "entry": 41,
+    "animation": "battleship",
+    "name_en": "Battleship",
+    "name_ru": "Линкор",
+    "role": "naval",
+    "projectile": "ra_shell",
+    "palette": 2,
+    "stats": {
+      "anti_air": false,
+      "speed": 65
+    }
+  },
+  {
+    "id": "wc_juggernaut",
+    "entry": 42,
+    "animation": "ogre-juggernaught",
+    "name_en": "Juggernaut",
+    "name_ru": "Джаггернаут",
+    "role": "naval",
+    "projectile": "ra_shell",
+    "palette": 2,
+    "stats": {
+      "anti_air": false,
+      "speed": 65
+    }
+  },
+  {
+    "id": "wc_submarine",
+    "entry": 43,
+    "animation": "gnomish-submarine",
+    "name_en": "Gnomish submarine",
+    "name_ru": "Гномья подлодка",
+    "role": "naval",
+    "projectile": "ra_missile",
+    "palette": 2,
+    "stats": {
+      "anti_air": false,
+      "speed": 65
+    }
+  },
+  {
+    "id": "wc_turtle",
+    "entry": 44,
+    "animation": "orc-submarine",
+    "name_en": "Giant turtle",
+    "name_ru": "Гигантская черепаха",
+    "role": "naval",
+    "projectile": "ra_missile",
+    "palette": 2,
+    "stats": {
+      "anti_air": false,
+      "speed": 65
+    }
+  },
+  {
+    "id": "wc_peasant",
+    "entry": 47,
+    "animation": "peasant",
+    "name_en": "Peasant",
+    "name_ru": "Крестьянин",
+    "role": "worker",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "hp": 65,
+      "damage": 7
+    }
+  },
+  {
+    "id": "wc_peon",
+    "entry": 48,
+    "animation": "peon",
+    "name_en": "Peon",
+    "name_ru": "Батрак",
+    "role": "worker",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "hp": 65,
+      "damage": 7
+    }
+  },
+  {
+    "id": "wc_ballista",
+    "entry": 49,
+    "animation": "ballista",
+    "name_en": "Ballista",
+    "name_ru": "Баллиста",
+    "role": "siege",
+    "projectile": "arrow",
+    "palette": 2,
+    "stats": {
+      "anti_air": false
+    }
+  },
+  {
+    "id": "wc_catapult",
+    "entry": 50,
+    "animation": "catapult",
+    "name_en": "Catapult",
+    "name_ru": "Катапульта",
+    "role": "siege",
+    "projectile": "ra_shell",
+    "palette": 2,
+    "stats": {
+      "anti_air": false
+    }
+  },
+  {
+    "id": "wc_knight",
+    "entry": 51,
+    "animation": "knight",
+    "name_en": "Knight",
+    "name_ru": "Рыцарь",
+    "role": "heavy_melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "speed": 130,
+      "hp": 260,
+      "damage": 24,
+      "armor": 3
+    }
+  },
+  {
+    "id": "wc_ogre",
+    "entry": 52,
+    "animation": "ogre",
+    "name_en": "Ogre",
+    "name_ru": "Огр",
+    "role": "heavy_melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "hp": 300,
+      "speed": 85,
+      "damage": 30
+    }
+  },
+  {
+    "id": "wc_mage",
+    "entry": 55,
+    "animation": "mage",
+    "name_en": "Mage",
+    "name_ru": "Маг",
+    "role": "ranged",
+    "projectile": "fire",
+    "palette": 2,
+    "stats": {
+      "hp": 80,
+      "damage": 26,
+      "reach": 245
+    }
+  },
+  {
+    "id": "wc_death_knight",
+    "entry": 58,
+    "animation": "death-knight",
+    "name_en": "Death knight",
+    "name_ru": "Рыцарь смерти",
+    "role": "ranged",
+    "projectile": "frost",
+    "palette": 2,
+    "stats": {
+      "hp": 80,
+      "damage": 26,
+      "reach": 245
+    }
+  },
+  {
+    "id": "wc_human_tanker",
+    "entry": 59,
+    "animation": "human-oil-tanker",
+    "name_en": "Human oil tanker",
+    "name_ru": "Танкер людей",
+    "role": "support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_orc_tanker",
+    "entry": 60,
+    "animation": "orc-oil-tanker",
+    "name_en": "Orc oil tanker",
+    "name_ru": "Танкер орков",
+    "role": "support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_elven_destroyer",
+    "entry": 61,
+    "animation": "elven-destroyer",
+    "name_en": "Elven destroyer",
+    "name_ru": "Эльфийский эсминец",
+    "role": "naval",
+    "projectile": "ra_shell",
+    "palette": 2,
+    "stats": {
+      "anti_air": false,
+      "speed": 65
+    }
+  },
+  {
+    "id": "wc_troll_destroyer",
+    "entry": 62,
+    "animation": "troll-destroyer",
+    "name_en": "Troll destroyer",
+    "name_ru": "Тролльский эсминец",
+    "role": "naval",
+    "projectile": "ra_shell",
+    "palette": 2,
+    "stats": {
+      "anti_air": false,
+      "speed": 65
+    }
+  },
+  {
+    "id": "wc_zeppelin",
+    "entry": 63,
+    "animation": "goblin-zeppelin",
+    "name_en": "Goblin zeppelin",
+    "name_ru": "Гоблинский дирижабль",
+    "role": "air_support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_sheep",
+    "entry": 64,
+    "animation": "critter",
+    "name_en": "Sheep",
+    "name_ru": "Овца",
+    "role": "support",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "hp": 35,
+      "speed": 60
+    }
+  },
+  {
+    "id": "wc_pig",
+    "entry": 65,
+    "animation": "critter",
+    "name_en": "Boar",
+    "name_ru": "Кабан",
+    "role": "support",
+    "projectile": "",
+    "palette": 10,
+    "stats": {
+      "hp": 35,
+      "speed": 60
+    }
+  },
+  {
+    "id": "wc_seal",
+    "entry": 66,
+    "animation": "critter",
+    "name_en": "Seal",
+    "name_ru": "Тюлень",
+    "role": "support",
+    "projectile": "",
+    "palette": 18,
+    "stats": {
+      "hp": 35,
+      "speed": 60
+    }
+  },
+  {
+    "id": "wc_skeleton",
+    "entry": 69,
+    "animation": "skeleton",
+    "name_en": "Skeleton",
+    "name_ru": "Скелет",
+    "role": "melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_daemon",
+    "entry": 70,
+    "animation": "daemon",
+    "name_en": "Daemon",
+    "name_ru": "Демон",
+    "role": "heavy_air",
+    "projectile": "fire",
+    "palette": 2,
+    "stats": {}
+  },
+  {
+    "id": "wc_paladin",
+    "entry": 51,
+    "animation": "paladin",
+    "name_en": "Paladin",
+    "name_ru": "Паладин",
+    "role": "heavy_melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "speed": 130,
+      "hp": 300,
+      "damage": 24,
+      "armor": 3
+    },
+    "shared_art": "wc_knight"
+  },
+  {
+    "id": "wc_ogre_mage",
+    "entry": 52,
+    "animation": "ogre-mage",
+    "name_en": "Ogre-mage",
+    "name_ru": "Огр-маг",
+    "role": "heavy_melee",
+    "projectile": "",
+    "palette": 2,
+    "stats": {
+      "hp": 340,
+      "speed": 85,
+      "damage": 30
+    },
+    "shared_art": "wc_ogre"
+  },
+  {
+    "id": "wc_ranger",
+    "entry": 53,
+    "animation": "ranger",
+    "name_en": "Elven ranger",
+    "name_ru": "Эльфийский следопыт",
+    "role": "ranged",
+    "projectile": "arrow",
+    "palette": 2,
+    "stats": {
+      "damage": 18,
+      "reach": 270
+    },
+    "shared_art": "archer"
+  },
+  {
+    "id": "wc_berserker",
+    "entry": 54,
+    "animation": "berserker",
+    "name_en": "Troll berserker",
+    "name_ru": "Тролль-берсерк",
+    "role": "ranged",
+    "projectile": "axe",
+    "palette": 2,
+    "stats": {
+      "damage": 18,
+      "reach": 270
+    },
+    "shared_art": "axethrower"
+  }
+]

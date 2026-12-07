@@ -1,0 +1,497 @@
+{
+  "e1": {
+    "file": "e1.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "shoot": [
+      64,
+      8
+    ],
+    "die1": [
+      288,
+      8
+    ]
+  },
+  "e3": {
+    "file": "e3.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "shoot": [
+      64,
+      8
+    ],
+    "die1": [
+      304,
+      8
+    ]
+  },
+  "e6": {
+    "file": "e6.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "die1": [
+      146,
+      8
+    ]
+  },
+  "medi": {
+    "file": "medi.shp",
+    "facings": 8,
+    "run": [
+      8,
+      6
+    ],
+    "die1": [
+      193,
+      8
+    ]
+  },
+  "mech": {
+    "file": "mech.shp",
+    "facings": 8,
+    "run": [
+      8,
+      6
+    ],
+    "die1": [
+      193,
+      8
+    ]
+  },
+  "e2": {
+    "file": "e2.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "die1": [
+      416,
+      8
+    ]
+  },
+  "dog": {
+    "file": "dog.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "die1": [
+      236,
+      6
+    ]
+  },
+  "spy": {
+    "file": "spy.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "shoot": [
+      64,
+      8
+    ],
+    "die1": [
+      288,
+      8
+    ]
+  },
+  "thf": {
+    "file": "thf.shp",
+    "facings": 8,
+    "run": [
+      8,
+      6
+    ],
+    "die1": [
+      139,
+      8
+    ]
+  },
+  "e7": {
+    "file": "e7.shp",
+    "facings": 8,
+    "run": [
+      8,
+      6
+    ],
+    "die1": [
+      262,
+      8
+    ]
+  },
+  "e4": {
+    "file": "e4.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "shoot": [
+      64,
+      16
+    ],
+    "die1": [
+      416,
+      8
+    ]
+  },
+  "gnrl": {
+    "file": "gnrl.shp",
+    "facings": 8,
+    "run": [
+      8,
+      6
+    ],
+    "shoot": [
+      56,
+      4
+    ],
+    "die1": [
+      210,
+      8
+    ]
+  },
+  "shok": {
+    "file": "shok.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "shoot": [
+      64,
+      16
+    ],
+    "die1": [
+      416,
+      8
+    ]
+  },
+  "c1": {
+    "file": "c1.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "shoot": [
+      120,
+      4
+    ],
+    "die1": [
+      152,
+      8
+    ]
+  },
+  "c2": {
+    "file": "c2.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "shoot": [
+      120,
+      4
+    ],
+    "die1": [
+      152,
+      8
+    ]
+  },
+  "c11": {
+    "file": "c11.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "shoot": [
+      120,
+      4
+    ],
+    "die1": [
+      152,
+      8
+    ]
+  },
+  "einstein": {
+    "file": "einstein.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "die1": [
+      120,
+      8
+    ]
+  },
+  "delphi": {
+    "file": "delphi.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "die1": [
+      329,
+      8
+    ]
+  },
+  "chan": {
+    "file": "chan.shp",
+    "facings": 8,
+    "run": [
+      56,
+      6
+    ],
+    "die1": [
+      120,
+      8
+    ]
+  },
+  "zombie": {
+    "file": "zombie.shp",
+    "facings": 8,
+    "run": [
+      16,
+      6
+    ],
+    "die1": [
+      106,
+      8
+    ]
+  },
+  "ant": {
+    "file": "ant1.shp",
+    "facings": 8,
+    "run": [
+      8,
+      8
+    ]
+  },
+  "fireant": {
+    "file": "ant2.shp",
+    "facings": 8,
+    "run": [
+      8,
+      8
+    ]
+  },
+  "scoutant": {
+    "file": "ant3.shp",
+    "facings": 8,
+    "run": [
+      8,
+      8
+    ]
+  },
+  "mcv": {
+    "file": "mcv.shp",
+    "facings": 32
+  },
+  "mcvhusk": {
+    "file": "mcvhusk.shp",
+    "facings": 32
+  },
+  "truk": {
+    "file": "truk.shp",
+    "facings": 32
+  },
+  "harv": {
+    "file": "harv.shp",
+    "facings": 32
+  },
+  "harvempty": {
+    "file": "harvempty.shp",
+    "facings": 32
+  },
+  "harvhalf": {
+    "file": "harvhalf.shp",
+    "facings": 32
+  },
+  "hhusk": {
+    "file": "hhusk.shp",
+    "facings": 32
+  },
+  "hhusk2": {
+    "file": "hhusk2.shp",
+    "facings": 32
+  },
+  "1tnk": {
+    "file": "1tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "1tnk.destroyed": {
+    "file": "1tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "2tnk": {
+    "file": "2tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "2tnk.destroyed": {
+    "file": "2tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "3tnk": {
+    "file": "3tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "3tnk.destroyed": {
+    "file": "3tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "4tnk": {
+    "file": "4tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "4tnk.destroyed": {
+    "file": "4tnk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "v2rl": {
+    "file": "v2rl.shp",
+    "facings": 32
+  },
+  "arty": {
+    "file": "arty.shp",
+    "facings": 32
+  },
+  "jeep": {
+    "file": "jeep.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "apc": {
+    "file": "apc.shp",
+    "facings": 32
+  },
+  "mnly": {
+    "file": "mnly.shp",
+    "facings": 32
+  },
+  "mrj": {
+    "file": "mrj.shp",
+    "facings": 32
+  },
+  "mgg": {
+    "file": "mgg.shp",
+    "facings": 32
+  },
+  "mgg.destroyed": {
+    "file": "mgg.shp",
+    "facings": 32
+  },
+  "ttnk": {
+    "file": "ttnk.shp",
+    "facings": 32
+  },
+  "ftrk": {
+    "file": "ftrk.shp",
+    "facings": 32,
+    "turret": 32
+  },
+  "dtrk": {
+    "file": "dtrk.shp",
+    "facings": 32
+  },
+  "ctnk": {
+    "file": "ctnk.shp",
+    "facings": 32
+  },
+  "qtnk": {
+    "file": "qtnk.shp",
+    "facings": 32
+  },
+  "stnk": {
+    "file": "stnk.shp",
+    "facings": 32,
+    "turret": 38
+  },
+  "mig": {
+    "file": "mig.shp",
+    "facings": 16
+  },
+  "yak": {
+    "file": "yak.shp",
+    "facings": 16
+  },
+  "heli": {
+    "file": "heli.shp",
+    "facings": 32
+  },
+  "hind": {
+    "file": "hind.shp",
+    "facings": 32
+  },
+  "tran": {
+    "file": "tran2.shp",
+    "facings": 32
+  },
+  "tran1husk": {
+    "file": "tran1husk.shp",
+    "facings": 32
+  },
+  "tran2husk": {
+    "file": "tran2husk.shp",
+    "facings": 32
+  },
+  "u2": {
+    "file": "u2.shp",
+    "facings": 16
+  },
+  "badr": {
+    "file": "badr.shp",
+    "facings": 16
+  },
+  "mh60": {
+    "file": "mh60.shp",
+    "facings": 32
+  },
+  "ss": {
+    "file": "ss.shp",
+    "facings": 16
+  },
+  "ca": {
+    "file": "ca.shp",
+    "facings": 16
+  },
+  "dd": {
+    "file": "dd.shp",
+    "facings": 16
+  },
+  "pt": {
+    "file": "pt.shp",
+    "facings": 16
+  },
+  "lst": {
+    "file": "lst.shp",
+    "facings": 32
+  },
+  "msub": {
+    "file": "msub.shp",
+    "facings": 16
+  }
+}

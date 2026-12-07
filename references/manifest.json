@@ -1,0 +1,150 @@
+{
+  "downloaded_on": "2026-12-04",
+  "purpose": "Local reference collection; not production assets",
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/buildings/HumanBuildings.png",
+      "file": "warcraft2/HumanBuildings.png",
+      "bytes": 82393,
+      "sha256": "89390c9a6437072024049794774537d3ca53c8e29522b1bcd2087b3d0b5c2d17"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/buildings/OrcishBuildings.png",
+      "file": "warcraft2/OrcishBuildings.png",
+      "bytes": 79789,
+      "sha256": "fae834cc52032c9d3921554d3708c070ed1e23b6675e503c0760032d5c9b305c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/maps/summerTiles.png",
+      "file": "warcraft2/summerTiles.png",
+      "bytes": 199855,
+      "sha256": "6a3569f105cfd1be686b15cf5b062fc31dffbebe84806f8473d80cb7732cfc08"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/units/humanUnits/FinalFootman.png",
+      "file": "warcraft2/FinalFootman.png",
+      "bytes": 112214,
+      "sha256": "32f258c57b5534888507e1b0bb6217d30c60cba32c0032c8b1055dfa7d8621da"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/units/humanUnits/archer.png",
+      "file": "warcraft2/archer.png",
+      "bytes": 152996,
+      "sha256": "f366cfe82577468af22c3461c47a552f77efb2e9dac878903166d932715fa486"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/units/orcishUnits/FinalGrunt.png",
+      "file": "warcraft2/FinalGrunt.png",
+      "bytes": 143000,
+      "sha256": "15396a2cccfdf10fcf9faf1f52565fabee15d6c68e348bc36de09c74f0d2d6ee"
+    },
+    {
+      "file": "red-alert/ra-quickinstall.zip",
+      "url": "https://openra.baxxster.no/openra/ra-quickinstall.zip",
+      "bytes": 13502031,
+      "sha256": "335d41af51d6db48cbbb2af2df8ec69f0387e5b4308e4fc1641d43950450af44"
+    },
+    {
+      "file": "starcraft/bwmapgfx.zip",
+      "url": "https://codeload.github.com/dada78641/bwmapgfx/zip/997130ec718841ef74e0aafe29a193aa66bec975",
+      "bytes": 19460160,
+      "sha256": "c558b9ab72fd7d11d3f72491816fd7d7f87145bf833e4f651efee7f5767b9183"
+    },
+    {
+      "file": "cossacks/example.png",
+      "url": "https://raw.githubusercontent.com/klym1/Gpak-tools/master/OutputExamples/Example.PNG",
+      "bytes": 78976,
+      "sha256": "d9e9a4b281168cdbbc2287d79e220e1ceca9967f732ac285003b13aca3298f1b"
+    },
+    {
+      "file": "cossacks/test.gp",
+      "url": "https://raw.githubusercontent.com/klym1/Gpak-tools/02dfd6b71e8a39b22137609ed4b78998dcd595d5/gp/test.gp",
+      "bytes": 403525,
+      "sha256": "387a41bd95cb6ae764e46e10ca3d05fb13cc20185e677a0e9ef1cf75136bafde"
+    },
+    {
+      "file": "cossacks/agew_1.pal",
+      "url": "https://raw.githubusercontent.com/klym1/Gpak-tools/02dfd6b71e8a39b22137609ed4b78998dcd595d5/palette/0/agew_1.pal",
+      "bytes": 768,
+      "sha256": "565e053e2f940cd3037766327f02245194244431bc88543a8102272f3699bb33"
+    },
+    {
+      "file": "warcraft2/TrollAxethrower.png",
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/units/orcishUnits/TrollAxethrower.png",
+      "bytes": 120674,
+      "sha256": "be4759b4a0052371dffd89929a65b62a74df2cd42ef93bb1c6b5f44ddf9a6cff"
+    },
+    {
+      "file": "warcraft2/gryphonRider.png",
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/units/humanUnits/gryphonRider.png",
+      "bytes": 182374,
+      "sha256": "d136b7329a8728a3538dad5f698b3954cb27e4cabd39f99d4323a740f4ca7d90"
+    },
+    {
+      "file": "warcraft2/dragon.png",
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/units/orcishUnits/dragon.png",
+      "bytes": 132742,
+      "sha256": "1c136a2f9c82525f6710a62a2de96efdb18d875e76dca79a24879bbb1581f2fd"
+    },
+    {
+      "file": "warcraft2/projectiles.png",
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/data/assets/textures/particles/atlas.png",
+      "bytes": 90197,
+      "sha256": "d20317a17679096e357b54d329fe531e86527f0ef84946f7332229f78dd8d4eb"
+    },
+    {
+      "file": "warcraft2/config.xml",
+      "url": "https://raw.githubusercontent.com/DevCrumbs/Warcraft-II/fd4fab4c629783d6acc18c34bdaac15fcfb54dd1/Warcraft%20II/Game/config.xml",
+      "bytes": 62519,
+      "sha256": "5d6050ac08ed5e9dea7bb8e532a649d4e95086c3406f1cd111d03d05dbdd332a"
+    },
+    {
+      "file": "starcraft/iscript.bin",
+      "url": "https://raw.githubusercontent.com/poiuyqwert/PyMS/6e325d2e9474716fa2be3aca6479ff7d29dbaab5/PyMS/MPQ/scripts/iscript.bin",
+      "sha256": "cd35e04eaa8ea95cbbccc980bfaf4cae236f4b18b620dfb4a765822ec32c1cd0",
+      "bytes": 40482
+    },
+    {
+      "file": "starcraft/images.dat",
+      "url": "https://raw.githubusercontent.com/poiuyqwert/PyMS/6e325d2e9474716fa2be3aca6479ff7d29dbaab5/PyMS/MPQ/arr/images.dat",
+      "sha256": "6b6123e2cc6771d96f914fc9bb92d34da17cc3319dc02e2db0cd10b4f3d2efdc",
+      "bytes": 37962
+    },
+    {
+      "file": "starcraft/images.tbl",
+      "url": "https://raw.githubusercontent.com/poiuyqwert/PyMS/6e325d2e9474716fa2be3aca6479ff7d29dbaab5/PyMS/MPQ/arr/images.tbl",
+      "sha256": "5fef82279f56fd51581ae81ecb6207dd0d3e42109821a97f0fceaf42a9224f86",
+      "bytes": 24009
+    },
+    {
+      "file": "starcraft/sprites.dat",
+      "url": "https://raw.githubusercontent.com/poiuyqwert/PyMS/6e325d2e9474716fa2be3aca6479ff7d29dbaab5/PyMS/MPQ/arr/sprites.dat",
+      "sha256": "3e5ea29bf9937558d0a3a302cd85852c220cd126ec049c0da176c77739bb4a71",
+      "bytes": 3229
+    },
+    {
+      "url": "https://raw.githubusercontent.com/war2/war2tools/f782a6614d240547f029728a2d4bbb306768e804/data/maindat.war",
+      "file": "warcraft2/maindat.war",
+      "bytes": 9831037,
+      "sha256": "8587c3cbf8d70d8305ab7bd2de1543e9f073b361a35d3edc0180ba4f786ba965"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Wargus/wargus/24672aed09c5732f555fad4d52f24ce6f050ae32/scripts/anim.lua",
+      "file": "warcraft2/wargus-anim.lua",
+      "bytes": 5474,
+      "sha256": "02ace8065daba79f642eaba07078d0b2e8e9c637fea60009096e923637d6c77b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Wargus/wargus/24672aed09c5732f555fad4d52f24ce6f050ae32/scripts/human/anim.lua",
+      "file": "warcraft2/wargus-human-anim.lua",
+      "bytes": 23364,
+      "sha256": "178a38fdff1c3e61830ef1fad0614bc9c5e3194035ff8096332faabe9495ecd7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Wargus/wargus/24672aed09c5732f555fad4d52f24ce6f050ae32/scripts/orc/anim.lua",
+      "file": "warcraft2/wargus-orc-anim.lua",
+      "bytes": 24873,
+      "sha256": "0c929e4cb7bb00e4bde60623b7485b976197a21c883addba1f25e97cbe137ab0"
+    }
+  ]
+}

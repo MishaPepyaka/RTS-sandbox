@@ -1,0 +1,10 @@
+.godot/
+__pycache__/
+*.pyc
+exports/
+*.blend1
+references/downloads/
+game/assets/*.png
+game/assets/*.png.import
+
+game/assets/native_stamp.json

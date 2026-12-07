@@ -1,0 +1,962 @@
+[
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/marine.grp",
+    "name_en": "Marine",
+    "name_ru": "Морпех",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/ghost.grp",
+    "name_en": "Ghost",
+    "name_ru": "Призрак",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/ughost.grp",
+    "name_en": "Ghost (alternate)",
+    "name_ru": "Призрак (особый)",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/firebat.grp",
+    "name_en": "Firebat",
+    "name_ru": "Огнемётчик",
+    "role": "flame"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/medic.grp",
+    "name_en": "Medic",
+    "name_ru": "Медик",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/scv.grp",
+    "name_en": "SCV",
+    "name_ru": "КСМ",
+    "role": "worker"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/vulture.grp",
+    "name_en": "Vulture",
+    "name_ru": "Стервятник",
+    "role": "vehicle"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/goliath.grp",
+    "name_en": "Goliath",
+    "name_ru": "Голиаф",
+    "role": "vehicle"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/tank.grp",
+    "name_en": "Siege tank",
+    "name_ru": "Осадный танк",
+    "role": "tank"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/stank.grp",
+    "name_en": "Tank (sieged)",
+    "name_ru": "Танк в осадном режиме",
+    "role": "siege"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/phoenix.grp",
+    "name_en": "Wraith",
+    "name_ru": "Мираж",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/wessel.grp",
+    "name_en": "Science vessel",
+    "name_ru": "Научное судно",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/dropship.grp",
+    "name_en": "Dropship",
+    "name_ru": "Десантный корабль",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/battlecr.grp",
+    "name_en": "Battlecruiser",
+    "name_ru": "Линейный крейсер",
+    "role": "heavy_air"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/bomber.grp",
+    "name_en": "Valkyrie",
+    "name_ru": "Валькирия",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "terran",
+    "file": "unit/terran/spider.grp",
+    "name_en": "Spider mine",
+    "name_ru": "Паучья мина",
+    "role": "mine"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/larva.grp",
+    "name_en": "Larva",
+    "name_ru": "Личинка",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/egg.grp",
+    "name_en": "Egg",
+    "name_ru": "Яйцо",
+    "role": "static_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/cocoon.grp",
+    "name_en": "Cocoon",
+    "name_ru": "Кокон",
+    "role": "static_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/zergling.grp",
+    "name_en": "Zergling",
+    "name_ru": "Зерглинг",
+    "role": "melee"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/hydra.grp",
+    "name_en": "Hydralisk",
+    "name_ru": "Гидралиск",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/ultra.grp",
+    "name_en": "Ultralisk",
+    "name_ru": "Ультралиск",
+    "role": "heavy_melee"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/brood.grp",
+    "name_en": "Broodling",
+    "name_ru": "Выводок",
+    "role": "melee"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/drone.grp",
+    "name_en": "Drone",
+    "name_ru": "Рабочий",
+    "role": "worker"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/overlord.grp",
+    "name_en": "Overlord",
+    "name_ru": "Надзиратель",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/mutalid.grp",
+    "name_en": "Mutalisk",
+    "name_ru": "Муталиск",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/guardian.grp",
+    "name_en": "Guardian",
+    "name_ru": "Страж",
+    "role": "heavy_air"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/queen.grp",
+    "name_en": "Queen",
+    "name_ru": "Королева",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/defiler.grp",
+    "name_en": "Defiler",
+    "name_ru": "Осквернитель",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/avenger.grp",
+    "name_en": "Scourge",
+    "name_ru": "Бич",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/bugguy.grp",
+    "name_en": "Infested terran",
+    "name_ru": "Заражённый терран",
+    "role": "melee"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/uikerr.grp",
+    "name_en": "Infested Kerrigan",
+    "name_ru": "Заражённая Керриган",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/devour.grp",
+    "name_en": "Devourer",
+    "name_ru": "Пожиратель",
+    "role": "heavy_air"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/lurker.grp",
+    "name_en": "Lurker",
+    "name_ru": "Скрытень",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "zerg",
+    "file": "unit/zerg/zlurker.grp",
+    "name_en": "Lurker (burrowed)",
+    "name_ru": "Скрытень (закопанный)",
+    "role": "siege"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/probe.grp",
+    "name_en": "Probe",
+    "name_ru": "Зонд",
+    "role": "worker"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/zealot.grp",
+    "name_en": "Zealot",
+    "name_ru": "Зилот",
+    "role": "melee"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/dragoon.grp",
+    "name_en": "Dragoon",
+    "name_ru": "Драгун",
+    "role": "vehicle"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/templar.grp",
+    "name_en": "High templar",
+    "name_ru": "Высший тамплиер",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/dtemplar.grp",
+    "name_en": "Dark templar",
+    "name_ru": "Тёмный тамплиер",
+    "role": "heavy_melee"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/archon.grp",
+    "name_en": "Archon",
+    "name_ru": "Архонт",
+    "role": "ranged"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/darchn.grp",
+    "name_en": "Dark archon",
+    "name_ru": "Тёмный архонт",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/shuttle.grp",
+    "name_en": "Shuttle",
+    "name_ru": "Шаттл",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/scout.grp",
+    "name_en": "Scout",
+    "name_ru": "Разведчик",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/arbiter.grp",
+    "name_en": "Arbiter",
+    "name_ru": "Арбитр",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/carrier.grp",
+    "name_en": "Carrier",
+    "name_ru": "Авианосец",
+    "role": "heavy_air"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/intercep.grp",
+    "name_en": "Interceptor",
+    "name_ru": "Перехватчик",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/corsair.grp",
+    "name_en": "Corsair",
+    "name_ru": "Корсар",
+    "role": "air"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/trilob.grp",
+    "name_en": "Reaver",
+    "name_ru": "Разоритель",
+    "role": "siege"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/witness.grp",
+    "name_en": "Observer",
+    "name_ru": "Наблюдатель",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "protoss",
+    "file": "unit/protoss/sapper.grp",
+    "name_en": "Scarab",
+    "name_ru": "Скарабей",
+    "role": "mine"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/civilian.grp",
+    "name_en": "Civilian",
+    "name_ru": "Гражданский",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/acritter.grp",
+    "name_en": "Ragnasaur",
+    "name_ru": "Рагназавр",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/bcritter.grp",
+    "name_en": "Rhynadon",
+    "name_ru": "Ринадон",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/icritter.grp",
+    "name_en": "Ursadon",
+    "name_ru": "Урсадон",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/jcritter.grp",
+    "name_en": "Bengalaas",
+    "name_ru": "Бенгалаас",
+    "role": "support"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/kcritter.grp",
+    "name_en": "Kakaru",
+    "name_ru": "Какару",
+    "role": "air_support"
+  },
+  {
+    "game": "starcraft",
+    "race": "neutral",
+    "file": "unit/neutral/scritter.grp",
+    "name_en": "Scantid",
+    "name_ru": "Скантид",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "e1.shp",
+    "name_en": "Rifle infantry",
+    "name_ru": "Стрелок",
+    "role": "ranged"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "e2.shp",
+    "name_en": "Grenadier",
+    "name_ru": "Гренадер",
+    "role": "ranged"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "e3.shp",
+    "name_en": "Rocket soldier",
+    "name_ru": "Ракетчик",
+    "role": "ranged"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "e4.shp",
+    "name_en": "Flamethrower",
+    "name_ru": "Огнемётчик",
+    "role": "flame"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "e6.shp",
+    "name_en": "Engineer",
+    "name_ru": "Инженер",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "e7.shp",
+    "name_en": "Tanya",
+    "name_ru": "Таня",
+    "role": "ranged"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "dog.shp",
+    "name_en": "Attack dog",
+    "name_ru": "Боевая собака",
+    "role": "melee"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "spy.shp",
+    "name_en": "Spy",
+    "name_ru": "Шпион",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "thf.shp",
+    "name_en": "Thief",
+    "name_ru": "Вор",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "medi.shp",
+    "name_en": "Medic",
+    "name_ru": "Медик",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "mech.shp",
+    "name_en": "Mechanic",
+    "name_ru": "Механик",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "gnrl.shp",
+    "name_en": "General",
+    "name_ru": "Генерал",
+    "role": "ranged"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "shok.shp",
+    "name_en": "Shock trooper",
+    "name_ru": "Тесла-пехота",
+    "role": "ranged"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "einstein.shp",
+    "name_en": "Einstein",
+    "name_ru": "Эйнштейн",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "delphi.shp",
+    "name_en": "Delphi",
+    "name_ru": "Дельфи",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "chan.shp",
+    "name_en": "Chan",
+    "name_ru": "Чан",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "1tnk.shp",
+    "name_en": "Light tank",
+    "name_ru": "Лёгкий танк",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "2tnk.shp",
+    "name_en": "Medium tank",
+    "name_ru": "Средний танк",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "3tnk.shp",
+    "name_en": "Heavy tank",
+    "name_ru": "Тяжёлый танк",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "4tnk.shp",
+    "name_en": "Mammoth tank",
+    "name_ru": "Мамонт",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "v2rl.shp",
+    "name_en": "V2 launcher",
+    "name_ru": "Пусковая V2",
+    "role": "siege"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "arty.shp",
+    "name_en": "Artillery",
+    "name_ru": "Артиллерия",
+    "role": "siege"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "jeep.shp",
+    "name_en": "Ranger",
+    "name_ru": "Рейнджер",
+    "role": "vehicle"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "apc.shp",
+    "name_en": "APC",
+    "name_ru": "БТР",
+    "role": "vehicle"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "mcv.shp",
+    "name_en": "MCV",
+    "name_ru": "МСЦ",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "harv.shp",
+    "name_en": "Ore truck",
+    "name_ru": "Рудовоз",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "truk.shp",
+    "name_en": "Supply truck",
+    "name_ru": "Грузовик",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "mnly.shp",
+    "name_en": "Minelayer",
+    "name_ru": "Минный заградитель",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "mrj.shp",
+    "name_en": "Radar jammer",
+    "name_ru": "Радиопомехи",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "mgg.shp",
+    "name_en": "Mobile gap generator",
+    "name_ru": "Мобильный генератор тумана",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ttnk.shp",
+    "name_en": "Tesla tank",
+    "name_ru": "Тесла-танк",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ftrk.shp",
+    "name_en": "Flak truck",
+    "name_ru": "Зенитный грузовик",
+    "role": "vehicle"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "dtrk.shp",
+    "name_en": "Demolition truck",
+    "name_ru": "Подрывной грузовик",
+    "role": "mine"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ctnk.shp",
+    "name_en": "Chrono tank",
+    "name_ru": "Хронотанк",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "qtnk.shp",
+    "name_en": "MAD tank",
+    "name_ru": "Сейсмический танк",
+    "role": "tank"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "stnk.shp",
+    "name_en": "Phase transport",
+    "name_ru": "Фазовый транспорт",
+    "role": "vehicle"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "mig.shp",
+    "name_en": "MiG",
+    "name_ru": "МиГ",
+    "role": "air"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "yak.shp",
+    "name_en": "Yak",
+    "name_ru": "Як",
+    "role": "air"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "heli.shp",
+    "name_en": "Longbow",
+    "name_ru": "Лонгбоу",
+    "role": "air"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "hind.shp",
+    "name_en": "Hind",
+    "name_ru": "Ми-24",
+    "role": "air"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "tran.shp",
+    "name_en": "Chinook",
+    "name_ru": "Чинук",
+    "role": "air_support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "u2.shp",
+    "name_en": "Spy plane",
+    "name_ru": "Самолёт-разведчик",
+    "role": "air_support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "badr.shp",
+    "name_en": "Badger",
+    "name_ru": "Бомбардировщик",
+    "role": "heavy_air"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ss.shp",
+    "name_en": "Submarine",
+    "name_ru": "Подлодка",
+    "role": "naval"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ca.shp",
+    "name_en": "Cruiser",
+    "name_ru": "Крейсер",
+    "role": "naval"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "dd.shp",
+    "name_en": "Destroyer",
+    "name_ru": "Эсминец",
+    "role": "naval"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "pt.shp",
+    "name_en": "Gunboat",
+    "name_ru": "Катер",
+    "role": "naval"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "lst.shp",
+    "name_en": "Transport",
+    "name_ru": "Морской транспорт",
+    "role": "naval_support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "msub.shp",
+    "name_en": "Missile submarine",
+    "name_ru": "Ракетная подлодка",
+    "role": "naval"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ant1.shp",
+    "name_en": "Giant ant",
+    "name_ru": "Гигантский муравей",
+    "role": "melee"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ant2.shp",
+    "name_en": "Fire ant",
+    "name_ru": "Огненный муравей",
+    "role": "flame"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "ant3.shp",
+    "name_en": "Scout ant",
+    "name_ru": "Муравей-разведчик",
+    "role": "melee"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c1.shp",
+    "name_en": "Civilian 1",
+    "name_ru": "Гражданский 1",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c2.shp",
+    "name_en": "Civilian 2",
+    "name_ru": "Гражданский 2",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c3.shp",
+    "name_en": "Civilian 3",
+    "name_ru": "Гражданский 3",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c4.shp",
+    "name_en": "Civilian 4",
+    "name_ru": "Гражданский 4",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c5.shp",
+    "name_en": "Civilian 5",
+    "name_ru": "Гражданский 5",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c6.shp",
+    "name_en": "Civilian 6",
+    "name_ru": "Гражданский 6",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c7.shp",
+    "name_en": "Civilian 7",
+    "name_ru": "Гражданский 7",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c8.shp",
+    "name_en": "Civilian 8",
+    "name_ru": "Гражданский 8",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c9.shp",
+    "name_en": "Civilian 9",
+    "name_ru": "Гражданский 9",
+    "role": "support"
+  },
+  {
+    "game": "red_alert",
+    "race": "",
+    "file": "c10.shp",
+    "name_en": "Civilian 10",
+    "name_ru": "Гражданский 10",
+    "role": "support"
+  }
+]
