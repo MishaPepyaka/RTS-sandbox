@@ -6,6 +6,14 @@ do not push unless requested. Commit completed tasks, then run relevant tests
 against the committed tree. Report results and material limitations. Add
 meaningful regression tests when changing behavior.
 
+## Agent Task Flow
+Read this file and `TASKS.md` first. Follow `docs/agent-workflow.md` when taking
+or delegating work. Execute only approved `ready` tasks with satisfied dependencies.
+Use one agent for small tasks; delegate only independent work with disjoint file
+ownership. The coordinator assigns tasks and updates the queue; workers do not
+claim tasks concurrently. Pass a short task brief rather than full chat history.
+Read only relevant files, report concise results, and run checks after commits.
+
 ## Project Structure
 Godot runtime scripts, scenes, interface translations and integration tests live
 in `game/`. `game/data/` contains unit definitions and import reports. `tools/`
