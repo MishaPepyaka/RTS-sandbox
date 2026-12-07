@@ -16,7 +16,9 @@ that layout at full health. Layouts last for the current session.
   Segmented health bars change from green to yellow/red as health falls.
 - `1` / `2`: control blue / red; `A`: attack-move; `Space`: pause.
 - `Delete`: remove selected friendly units; `Home`: center the arena.
-- Mouse wheel: zoom; arrow keys: pan. Right-click cancels placement.
+- Mouse wheel: zoom; arrow keys: pan. Right-click cancels placement or an armed command.
+- **Move** / **Attack** then click the battlefield to issue a movement / attack-move
+  order during playback. **Stop** holds position. Orders retain existing pause behavior.
 - Groups contain 1–100 units; the total limit is 400. Playback: 0.5×, 1×, 2×.
 
 ## Available assets and behavior
@@ -68,14 +70,25 @@ The latter tests arena combat, all catalog entries, filtering,
 localization and scene startup in an isolated user profile. Headless checks
 do not replace a desktop visual playtest.
 
-## Terran console and terrain
+## Tactical Minimal UI and terrain
 
-The sandbox has a reconstructed Terran-style metal console: resource/status strip,
-lower-left tactical map, twelve selected-unit icon slots and a lower-right command
-grid. These are native Godot controls, not copied StarCraft UI artwork. The roster
-remains searchable on the right. Clicking a selected-unit icon isolates that unit;
-Shift-click removes it. The twelve slots are a display limit, not a selection cap.
-Both languages are checked at 1280×720 and 1440×900.
+The sandbox uses flat charcoal panels, cyan catalog selection and an amber Fight
+button. The top toolbar displays army counts, combat counters, playback and language.
+The left column contains the searchable catalog, team/quantity controls, placement
+and add-to-zone actions, with the minimap below. Search matches both English and
+Russian names regardless of the selected UI language. Only the catalog list scrolls.
+
+The bottom HUD shows selected-unit information and twelve real atlas thumbnails.
+Clicking a thumbnail isolates that unit; Shift-click removes it. Twelve is a display
+limit, not a selection cap. Move, Attack and Stop sit beside six secondary buttons:
+Select team (◎), Remove selected (−), Restore setup (↶), Clear (×), Example armies
+(▦) and Help (?). Hover a button for its translated action name. Long status text
+and selected-unit details are also available in tooltips.
+
+The native layout and input routing pass automated checks in English and Russian
+at 1280×720 and 1440×900. Desktop visual acceptance is **pending** because the
+implementation environment cannot connect to X11 or Wayland. See the
+[review status and screenshot procedure](ui-review/README.md).
 
 The terrain and minimap use actual StarCraft Badlands dirt megatiles decoded from
 CV5/VX4/VR4/WPE. Common left/right variants are placed deterministically; this

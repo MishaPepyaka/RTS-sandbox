@@ -27,3 +27,12 @@ Use case: ui-mockup. Create one polished 16:9 desktop screenshot-style interface
 
 Use case: ui-mockup. Create one polished 16:9 desktop screenshot-style interface concept for a free single-player RTS battle sandbox titled "RTS SANDBOX". This is a design preview, not a poster. No invented lore, storyline, flags, political emblems, hero narrative, or official game logos. Main battlefield occupies at least 65% of screen, showing many small readable pre-rendered isometric sprite soldiers, fantasy melee troops and armored vehicles arranged into blue and red teams on brown rocky terrain. Green selection ellipses and segmented health bars; a few visible projectiles. Functional UI: unit catalog with game filters "All", "Warcraft II", "StarCraft", "Red Alert"; search, unit thumbnails, Team Blue / Team Red, Quantity 25, Spawn, Fight, Pause, speed 1x, minimap, selected-unit panel, Move / Attack / Stop. English labels, legible compact typography, believable interactive controls, clear visual hierarchy. No pricing, monetization, account screens, or decorative character portraits taking battlefield space. Variant C: BATTLE WORKSHOP. A polished RTS sandbox editor interface designed for building and replaying huge battles. Dark slate and warm gray modular docked panels with amber highlights; practical industrial game-tool look. Top action bar prominently displays "Setup" / "Battle", "Fight", "Pause", "Reset". A bottom drawer is a horizontal searchable unit library with compact colorful sprite cards and game filter tabs. A compact right inspector has Team Blue / Team Red, Quantity 25, Spawn, selected-unit stats and commands. Minimap at lower-left above the unit drawer. Battlefield remains large and dominant. Clear scene setup controls, strong distinction between spawning and commanding. Place a small "C · BATTLE WORKSHOP" label at top-left.
  
+
+## Implementation status
+
+Variant B is implemented with native Godot controls. The reference remains a
+concept, not a runtime screenshot. Catalog rows show actual imported thumbnails
+and localized names; existing gameplay actions remain available.
+
+Post-commit headless tests passed for both target sizes and languages. Desktop
+screenshots and visual acceptance remain pending; see [UI review](ui-review/README.md).
