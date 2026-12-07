@@ -7,6 +7,12 @@ design explorations, not implemented interface screenshots.
 - B — Tactical Minimal: slim charcoal panels, cyan accents, more open field.
 - C — Battle Workshop: army editor, bottom unit library, setup inspector.
 
+## PNG previews
+
+- [A — Classic Console](ui-concepts/a-classic-console.png)
+- [B — Tactical Minimal](ui-concepts/b-tactical-minimal.png)
+- [C — Battle Workshop](ui-concepts/c-battle-workshop.png)
+
 ## Prompt set
 
 ### A
