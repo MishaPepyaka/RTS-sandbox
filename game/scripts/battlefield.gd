@@ -9,6 +9,7 @@ var select_same_type := false
 var panning := false
 var pointer := Vector2.ZERO
 var attack_mode := false
+var move_mode := false
 var marker := Vector2.ZERO
 var marker_time := 0.0
 var art: Dictionary = {}
@@ -76,9 +77,10 @@ func _gui_input(event: InputEvent) -> void:
 				if app.placing_units:
 					app.place_at(pos)
 					return
-				if attack_mode:
-					if not app.paused: app.sim.move_order(selected, pos, true)
+				if attack_mode or move_mode:
+					if not app.paused: app.sim.move_order(selected, pos, attack_mode)
 					attack_mode = false
+					move_mode = false
 					marker = pos
 					marker_time = 0.7
 					return
@@ -96,8 +98,9 @@ func _gui_input(event: InputEvent) -> void:
 			if app.placing_units:
 				app.placing_units = false
 				return
-			if attack_mode:
+			if attack_mode or move_mode:
 				attack_mode = false
+				move_mode = false
 				return
 			if app.paused or app.sim.state != "playing": return
 			var id := pick(pos)

@@ -2,7 +2,7 @@ extends Control
 var app: Control
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(260, 166)
+	custom_minimum_size = Vector2(260, 120)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func _process(_dt: float) -> void:
@@ -24,7 +24,7 @@ func _draw() -> void:
 				draw_texture_rect_region(app.field.art.sc_badlands, Rect2(Vector2(c) * scale, scale + Vector2.ONE), app.field.frames.rectangle(app.field.frames.terrain.frames[variant]))
 	for e in app.sim.entities.values():
 		var p: Vector2 = e.pos / (Vector2(app.sim.MAP) * app.sim.CELL) * size
-		draw_circle(p, 2, Color("eac87e") if e.owner == 0 else Color("dc785c"))
+		draw_circle(p, 2, Color("75b9e7") if e.owner == 0 else Color("ed8973"))
 	var top_left: Vector2 = app.field.world_at(Vector2.ZERO) / (Vector2(app.sim.MAP) * app.sim.CELL) * size
 	var extent: Vector2 = app.field.size / app.field.zoom / (Vector2(app.sim.MAP) * app.sim.CELL) * size
 	draw_rect(Rect2(top_left, extent).intersection(Rect2(Vector2.ZERO, size)), Color(0.8, 0.85, 0.75, 0.7), false, 1)

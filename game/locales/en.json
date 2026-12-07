@@ -63,5 +63,8 @@
   "no_results": "No matching units",
   "move_order": "Move",
   "attack_order": "Attack",
-  "stop_order": "Stop"
+  "stop_order": "Stop",
+  "move_hint": "MOVE · choose a destination",
+  "hp": "HP",
+  "selected": "Selected"
 }

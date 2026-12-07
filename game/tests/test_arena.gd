@@ -91,6 +91,7 @@ func run() -> void:
 	s.engage_armies()
 	for i in range(600): s.tick()
 	check(s.entities.size() == 1 and s.battle_kills[0]+s.battle_kills[1] == 1, "new Warcraft melee units resolve a duel")
+	root.size = Vector2i(1440, 900)
 	var ui = load("res://scenes/sandbox.tscn").instantiate()
 	root.add_child(ui)
 	await process_frame
@@ -101,6 +102,12 @@ func run() -> void:
 	for kind in ui.roster:
 		if ui.roster[kind].visible: wc_count += 1
 	check(wc_count == 38, "Warcraft filter includes all original and expanded units")
+	ui.game_picker.selected = 3
+	ui.filter_roster()
+	var ra_count := 0
+	for kind in ui.roster:
+		if ui.roster[kind].visible: ra_count += 1
+	check(ra_count == 53, "Red Alert filter includes all variants")
 	ui.game_picker.selected = 2
 	ui.search.text = "marine"
 	ui.filter_roster()
@@ -163,8 +170,90 @@ func run() -> void:
 	check(frames.region_at("sc_marine", Vector2.RIGHT, "move", 0) != frames.region_at("sc_marine", Vector2.RIGHT, "move", 0.2), "runtime advances StarCraft walking frames")
 	check(frames.region_at("sc_marine", Vector2.RIGHT, "attack", 0.1) != frames.region_at("sc_marine", Vector2.RIGHT, "move", 0.2), "runtime selects distinct attack sequence")
 	check(frames.native_effects.has("sc_plasma") and frames.terrain.source == "badlands", "native projectiles and Badlands terrain load")
+	# Filtering matches either language, preserves selection and exposes an empty state.
+	ui.game_picker.selected = 0
+	ui.locale.set_language("en")
+	ui.refresh_language()
+	ui.select_kind("sc_marine")
+	ui.search.text = ui.locale.catalogs.ru.sc_marine
+	ui.filter_roster()
+	check(ui.roster.sc_marine.visible, "Russian unit search works in English UI")
+	ui.search.text = "no-such-unit-987"
+	ui.filter_roster()
+	check(ui.spawn_kind == "sc_marine", "empty filtering retains chosen unit")
+	var visible_roster := 0
+	for kind in ui.roster:
+		if ui.roster[kind].visible: visible_roster += 1
+	check(visible_roster == 0, "unmatched search hides all catalog entries")
+	ui.search.text = ""
+	ui.filter_roster()
+	ui.search.grab_focus()
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_SPACE
+	key.pressed = true
+	var was_paused: bool = ui.paused
+	ui._unhandled_key_input(key)
+	check(ui.paused == was_paused, "typing in search does not toggle pause")
+	key.physical_keycode = KEY_2
+	var owner_before: int = ui.sim.command_owner
+	ui._unhandled_key_input(key)
+	check(ui.sim.command_owner == owner_before, "typing in search does not switch armies")
+	ui.search.release_focus()
+	ui.placing_units = false
+	ui.clear_arena()
+	ui.set_team(0)
+	ui.spawn_count = 25
+	ui.catalog_ui.zone_requested.emit()
+	check(ui.sim.team_count(0) == 25 and ui.paused, "catalog zone signal places requested quantity while paused")
+	ui.select_army()
+	ui.update_ui()
+	check(ui.field.selected.size() == 25 and ui.selection_slots.size() == 12, "HUD keeps selections larger than twelve")
+	for slot in ui.selection_slots:
+		check(slot.icon != null and not slot.disabled, "all twelve selected slots populated")
+	var selected_before: Array = ui.field.selected.duplicate()
+	# Use a physical Shift event because the runtime intentionally checks keyboard state.
+	var shift := InputEventKey.new()
+	shift.keycode = KEY_SHIFT
+	shift.pressed = true
+	Input.parse_input_event(shift)
+	await process_frame
+	ui.hud.slot_chosen.emit(0)
+	var shift_release: InputEventKey = shift.duplicate()
+	shift_release.pressed = false
+	Input.parse_input_event(shift_release)
+	await process_frame
+	check(ui.field.selected.size() == 24 and not ui.field.selected.has(selected_before[0]), "Shift HUD click removes one and retains larger group")
+	ui.hud.slot_chosen.emit(0)
+	check(ui.field.selected.size() == 1, "HUD click isolates selected unit")
+	ui.hud.action_requested.emit("move_order")
+	check(ui.field.move_mode and not ui.field.attack_mode, "Move HUD arms destination mode")
+	ui.paused = false
+	var command_click := InputEventMouseButton.new()
+	command_click.button_index = MOUSE_BUTTON_LEFT
+	command_click.pressed = true
+	command_click.position = ui.field.screen_at(Vector2(1100,800))
+	ui.field._gui_input(command_click)
+	var ordered_id: int = ui.field.selected[0]
+	check(ui.sim.entities[ordered_id].order == "move" and not ui.field.move_mode, "Move HUD dispatches destination click")
+	ui.hud.action_requested.emit("attack_move")
+	ui.field._gui_input(command_click)
+	check(ui.sim.entities[ordered_id].order == "advance", "Attack HUD dispatches attack move")
+	ui.hud.action_requested.emit("stop")
+	check(ui.sim.entities[ordered_id].order == "hold", "Stop HUD dispatches hold order")
+	ui.hud.speed_chosen.emit(2.0)
+	check(ui.playback_speed == 2.0, "speed signal changes playback")
+	ui.hud.speed_chosen.emit(1.0)
+	ui.hud.action_requested.emit("pause")
+	check(ui.paused, "pause toolbar signal pauses simulation")
+	var radar_click := InputEventMouseButton.new()
+	radar_click.button_index = MOUSE_BUTTON_LEFT
+	radar_click.pressed = true
+	radar_click.position = ui.radar.size * Vector2(0.5, 0.5)
+	ui.radar._gui_input(radar_click)
+	check(ui.field.camera.is_equal_approx(Vector2(ui.sim.MAP * ui.sim.CELL) * 0.5), "minimap navigates using its resized dimensions")
 	for resolution in [Vector2(1280,720), Vector2(1440,900)]:
-		ui.size = resolution
+		root.size = Vector2i(resolution)
+		await process_frame
 		for lang in ["en", "ru"]:
 			ui.locale.set_language(lang)
 			ui.refresh_language()
@@ -173,7 +262,43 @@ func run() -> void:
 			await process_frame
 			for panel in [ui.get_node("Top"), ui.sidebar, ui.radar_panel, ui.footer, ui.command_panel]:
 				check(panel.position.x + panel.size.x <= ui.size.x + 1 and panel.position.y + panel.size.y <= ui.size.y + 1, "console panel fits " + lang + " " + str(resolution))
-			check(ui.sidebar.position.y + ui.sidebar.size.y <= ui.footer.position.y, "catalog does not overlap command deck")
+			check(ui.sidebar.position.x < ui.field.position.x, "catalog docks left of battlefield")
+			check(ui.sidebar.position.y + ui.sidebar.size.y <= ui.radar_panel.position.y, "catalog ends above minimap")
+			check(ui.field.position.y + ui.field.size.y <= ui.footer.position.y, "battlefield ends above HUD")
+			for panel in [ui.get_node("Top"), ui.sidebar, ui.radar_panel, ui.footer, ui.command_panel]:
+				check(not panel.get_rect().intersects(ui.field.get_rect()), "panel does not overlap battlefield input " + lang)
+			check(ui.size.is_equal_approx(resolution), "native UI follows window resize")
+			ui.spawn_count = 1
+			ui.placing_units = true
+			var before_click: int = ui.sim.entities.size()
+			for panel in [ui.get_node("Top"), ui.sidebar, ui.radar_panel, ui.footer, ui.command_panel]:
+				var blocked_click := InputEventMouseButton.new()
+				blocked_click.button_index = MOUSE_BUTTON_LEFT
+				blocked_click.pressed = true
+				blocked_click.position = panel.position + Vector2.ONE
+				root.push_input(blocked_click, true)
+				var release: InputEventMouseButton = blocked_click.duplicate()
+				release.pressed = false
+				root.push_input(release, true)
+			check(ui.sim.entities.size() == before_click, "panel clicks cannot place units on battlefield")
+			var place_click := InputEventMouseButton.new()
+			place_click.button_index = MOUSE_BUTTON_LEFT
+			place_click.pressed = true
+			place_click.position = ui.field.position + ui.field.size * 0.5
+			root.push_input(place_click, true)
+			var place_release: InputEventMouseButton = place_click.duplicate()
+			place_release.pressed = false
+			root.push_input(place_release, true)
+			check(ui.sim.entities.size() == before_click + 1 and ui.paused, "battlefield GUI routes paused placement after resize")
+			ui.placing_units = false
+			var point := Vector2(975, 725)
+			check(ui.field.world_at(ui.field.screen_at(point)).is_equal_approx(point), "battlefield coordinate round trip after resize")
+			var scroll: ScrollContainer = ui.catalog_ui.find_child("RosterScroll", true, false)
+			check(scroll.get_v_scroll_bar().max_value > scroll.size.y, "catalog scrolls at target resolution")
+			scroll.scroll_vertical = 100000
+			await process_frame
+			check(scroll.scroll_vertical > 0, "catalog can scroll to later entries")
+			scroll.scroll_vertical = 0
 	ui.clear_arena()
 	ui.set_team(0)
 	for kind in ["sc_marine", "sc_dragoon", "sc_hydra", "sc_tank", "ra_v2rl", "sc_phoenix"]:

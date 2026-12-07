@@ -63,5 +63,8 @@
   "no_results": "Юниты не найдены",
   "move_order": "Двигаться",
   "attack_order": "Атака",
-  "stop_order": "Стоп"
+  "stop_order": "Стоп",
+  "move_hint": "ДВИЖЕНИЕ · выберите точку",
+  "hp": "ОЗ",
+  "selected": "Выбрано"
 }

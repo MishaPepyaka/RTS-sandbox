@@ -17,194 +17,116 @@ var radar_panel: PanelContainer
 var command_panel: PanelContainer
 var selection_grid: GridContainer
 var selection_slots: Array = []
+var catalog_ui
+var hud
+var radar: Control
 
 func _ready() -> void:
 	sim = Arena.new()
 	paused = true
+	get_window().content_scale_size = Vector2i.ZERO
 	super._ready()
 	field.camera = Vector2(1056, 720)
 	field.zoom = 0.7
 	load_preset()
 
 func make_ui() -> void:
-	# Terran-inspired steel console, CRT greens and a bottom command deck.
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var bg := Color("20252a") if state == "normal" else Color("323e35")
-		theme.set_stylebox(state, "Button", style(bg, Color("62685d") if state == "normal" else Color("62d878"), 0))
-	theme.set_stylebox("panel", "PanelContainer", style(Color("15191d"), Color("646960"), 0))
-	theme.set_color("font_color", "Label", Color("a6c4a6"))
-	theme.set_color("font_color", "Button", Color("aee5a5"))
-	theme.set_stylebox("normal", "LineEdit", style(Color("07100d"), Color("566354"), 0))
-	theme.set_color("font_color", "LineEdit", Color("79ee90"))
-	var chrome = preload("res://scripts/terran_console.gd").new()
-	chrome.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(chrome)
-	move_child(chrome, 0)
-	var top := PanelContainer.new()
-	top.name = "Top"
-	add_child(top)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	top.add_child(row)
-	label(row, "command_center", 18, Color("83ec91"))
-	stats = Label.new()
-	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stats.add_theme_font_size_override("font_size", 13)
-	row.add_child(stats)
-	pause_button = button(row, "resume", toggle_pause)
-	speed_picker = OptionButton.new()
-	for text in ["0.5×", "1×", "2×"]: speed_picker.add_item(text)
-	speed_picker.selected = 1
-	speed_picker.focus_mode = Control.FOCUS_NONE
-	speed_picker.item_selected.connect(func(index): playback_speed = [0.5, 1.0, 2.0][index])
-	row.add_child(speed_picker)
-	language = OptionButton.new()
-	language.add_item("English")
-	language.add_item("Русский")
-	language.focus_mode = Control.FOCUS_NONE
-	language.item_selected.connect(func(index): locale.set_language("en" if index == 0 else "ru"); refresh_language())
-	row.add_child(language)
-	sidebar = PanelContainer.new()
-	add_child(sidebar)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 5)
-	var sidebar_scroll := ScrollContainer.new()
-	sidebar_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sidebar.add_child(sidebar_scroll)
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sidebar_scroll.add_child(box)
-	label(box, "roster_title", 16, Color("83ec91"))
-	team_picker = OptionButton.new()
-	team_picker.add_item(t("blue_team"))
-	team_picker.add_item(t("red_team"))
-	team_picker.focus_mode = Control.FOCUS_NONE
-	team_picker.item_selected.connect(set_team)
-	box.add_child(team_picker)
-	game_picker = OptionButton.new()
-	for key in ["all_games", "Warcraft II", "StarCraft", "Red Alert"]: game_picker.add_item(t(key))
-	game_picker.item_selected.connect(func(_index): filter_roster())
-	box.add_child(game_picker)
-	search = LineEdit.new()
-	search.placeholder_text = t("search_units")
-	search.text_changed.connect(func(_text): filter_roster())
-	box.add_child(search)
-	var roster_scroll := ScrollContainer.new()
-	roster_scroll.custom_minimum_size.y = 100
-	roster_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	roster_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(roster_scroll)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	roster_scroll.add_child(grid)
+	theme = preload("res://scripts/tactical_theme.gd").build()
+	catalog_ui = preload("res://scripts/tactical_catalog.gd").new()
+	var icons := {}
+	var search_names := {}
 	for kind in sim.catalog:
-		var item := button(grid, kind, func(): select_kind(kind))
-		item.add_theme_font_size_override("font_size", 11)
-		item.custom_minimum_size = Vector2(126, 54)
-		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		item.clip_text = true
-		item.tooltip_text = t(kind)
 		var icon := AtlasTexture.new()
 		icon.atlas = field.art[kind]
 		icon.region = field.frames.icon_region(kind)
-		item.icon = icon
-		item.add_theme_constant_override("icon_max_width", 34)
-		roster[kind] = item
-	roster_info = Label.new()
-	roster_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	roster_info.add_theme_font_size_override("font_size", 11)
-	box.add_child(roster_info)
-	var quantities := HBoxContainer.new()
-	box.add_child(quantities)
-	label(quantities, "quantity", 12)
-	count_picker = OptionButton.new()
-	for n in [1, 5, 10, 25, 50, 100]: count_picker.add_item(str(n))
-	count_picker.selected = 2
-	count_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	count_picker.focus_mode = Control.FOCUS_NONE
-	count_picker.item_selected.connect(func(index): spawn_count = [1, 5, 10, 25, 50, 100][index])
-	quantities.add_child(count_picker)
-	spawn_action = button(box, "place_units", func(): placing_units = not placing_units; field.attack_mode = false)
-	button(box, "add_team", add_to_zone)
+		icons[kind] = icon
+		search_names[kind] = [locale.catalogs.en.get(kind, kind), locale.catalogs.ru.get(kind, kind)]
+	catalog_ui.configure(sim.catalog, icons, t, search_names)
+	add_child(catalog_ui)
+	sidebar = catalog_ui
+	team_picker = catalog_ui.team_picker
+	count_picker = catalog_ui.count_picker
+	game_picker = catalog_ui.game_picker
+	search = catalog_ui.search
+	roster = catalog_ui.roster
+	roster_info = catalog_ui.roster_info
+	spawn_action = catalog_ui.spawn_action
+	catalog_ui.kind_chosen.connect(select_kind)
+	catalog_ui.team_chosen.connect(set_team)
+	catalog_ui.quantity_chosen.connect(func(count): spawn_count = count)
+	catalog_ui.placement_toggled.connect(func():
+		placing_units = not placing_units
+		field.attack_mode = false
+		field.move_mode = false)
+	catalog_ui.zone_requested.connect(add_to_zone)
+
+	hud = preload("res://scripts/tactical_hud.gd").new()
+	hud.configure(t)
+	for panel in [hud.top, hud.footer, hud.command_panel]: add_child(panel)
+	footer = hud.footer
+	command_panel = hud.command_panel
+	stats = hud.stats
+	pause_button = hud.pause_button
+	speed_picker = hud.speed_picker
+	language = hud.language
+	selected_title = hud.selected_title
+	selected_info = hud.selected_info
+	toast = hud.toast
+	selection_grid = hud.selection_grid
+	selection_slots = hud.selection_slots
+	hud.action_requested.connect(dispatch_action)
+	hud.speed_chosen.connect(func(value): playback_speed = value)
+	hud.language_chosen.connect(func(code): locale.set_language(code); refresh_language())
+	hud.slot_chosen.connect(select_slot)
 
 	radar_panel = PanelContainer.new()
 	add_child(radar_panel)
 	var radar_box := VBoxContainer.new()
 	radar_panel.add_child(radar_box)
-	label(radar_box, "tactical_map", 12, Color("83ec91"))
-	var radar := Minimap.new()
+	label(radar_box, "tactical_map", 13, preload("res://scripts/tactical_theme.gd").MUTED)
+	radar = Minimap.new()
 	radar.app = self
-	radar_box.add_child(radar)
-	radar.custom_minimum_size = Vector2(200, 150)
 	radar.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	radar_box.add_child(radar)
 
-	footer = PanelContainer.new()
-	add_child(footer)
-	var center := VBoxContainer.new()
-	footer.add_child(center)
-	var heading := HBoxContainer.new()
-	center.add_child(heading)
-	selected_title = Label.new()
-	selected_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.add_child(selected_title)
-	label(heading, "unit_display", 11, Color("648b6a"))
-	selection_grid = GridContainer.new()
-	selection_grid.columns = 6
-	selection_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	center.add_child(selection_grid)
-	for i in range(12):
-		var slot := Button.new()
-		slot.custom_minimum_size = Vector2(64, 49)
-		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slot.focus_mode = Control.FOCUS_NONE
-		slot.expand_icon = true
-		slot.add_theme_constant_override("icon_max_width", 42)
-		slot.pressed.connect(func(): select_slot(i))
-		selection_grid.add_child(slot)
-		selection_slots.append(slot)
-	selected_info = Label.new()
-	selected_info.add_theme_font_size_override("font_size", 12)
-	selected_info.clip_text = true
-	center.add_child(selected_info)
-	toast = Label.new()
-	toast.add_theme_font_size_override("font_size", 12)
-	toast.add_theme_color_override("font_color", Color("e1cf83"))
-	toast.clip_text = true
-	center.add_child(toast)
-
-	command_panel = PanelContainer.new()
-	add_child(command_panel)
-	var command_box := VBoxContainer.new()
-	command_panel.add_child(command_box)
-	label(command_box, "orders", 12, Color("83ec91"))
-	var commands := GridContainer.new()
-	commands.columns = 3
-	commands.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	command_box.add_child(commands)
-	for entry in [["engage", begin_battle], ["attack_move", func(): placing_units = false; field.attack_mode = true], ["stop", func(): sim.stop_order(field.selected)], ["select_team", select_army], ["remove_selected", func(): sim.remove_units(field.selected); field.selected.clear()], ["arena_restore", restore_setup], ["arena_preset", load_preset], ["arena_clear", clear_arena], ["help_button", show_help]]:
-		var item := button(commands, entry[0], entry[1])
-		item.custom_minimum_size = Vector2(86, 48)
-		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		item.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		item.add_theme_font_size_override("font_size", 11)
-		item.clip_text = true
-		item.tooltip_text = t(entry[0])
+func dispatch_action(key: String) -> void:
+	match key:
+		"engage": begin_battle()
+		"pause": toggle_pause()
+		"move_order":
+			placing_units = false
+			field.attack_mode = false
+			field.move_mode = true
+		"attack_move":
+			placing_units = false
+			field.move_mode = false
+			field.attack_mode = true
+		"stop":
+			field.move_mode = false
+			field.attack_mode = false
+			sim.stop_order(field.selected)
+		"select_team": select_army()
+		"remove_selected": sim.remove_units(field.selected); field.selected.clear()
+		"arena_restore": restore_setup()
+		"arena_preset": load_preset()
+		"arena_clear": clear_arena()
+		"help_button": show_help()
+	update_ui()
 
 func layout_ui() -> void:
 	if field == null or footer == null: return
-	$Top.position = Vector2(8, 6)
-	$Top.size = Vector2(size.x - 16, 52)
-	field.position = Vector2(8, 66)
-	field.size = Vector2(size.x - 330, size.y - 302)
-	sidebar.position = Vector2(size.x - 314, 66)
-	sidebar.size = Vector2(306, size.y - 302)
-	radar_panel.position = Vector2(8, size.y - 226)
-	radar_panel.size = Vector2(246, 218)
-	footer.position = Vector2(262, size.y - 226)
-	footer.size = Vector2(size.x - 592, 218)
-	command_panel.position = Vector2(size.x - 322, size.y - 226)
-	command_panel.size = Vector2(314, 218)
+	$Top.position = Vector2(8, 8)
+	$Top.size = Vector2(size.x - 16, 56)
+	sidebar.position = Vector2(8, 72)
+	sidebar.size = Vector2(300, size.y - 246)
+	radar_panel.position = Vector2(8, size.y - 166)
+	radar_panel.size = Vector2(300, 158)
+	field.position = Vector2(316, 72)
+	field.size = Vector2(size.x - 324, size.y - 244)
+	footer.position = Vector2(316, size.y - 164)
+	footer.size = Vector2(size.x - 640, 156)
+	command_panel.position = Vector2(size.x - 316, size.y - 164)
+	command_panel.size = Vector2(308, 156)
 
 func select_slot(index: int) -> void:
 	if index >= field.selected.size(): return
@@ -212,40 +134,26 @@ func select_slot(index: int) -> void:
 	if Input.is_key_pressed(KEY_SHIFT): field.selected.erase(id)
 	else: field.selected = [id]
 
-func update_selection_slots() -> void:
-	for i in range(selection_slots.size()):
-		var slot: Button = selection_slots[i]
-		slot.disabled = i >= field.selected.size()
-		slot.icon = null
-		slot.tooltip_text = ""
-		if slot.disabled: continue
-		var id: int = field.selected[i]
+func selection_data() -> Array:
+	var slots := []
+	for id in field.selected.slice(0, 12):
 		if not sim.entities.has(id): continue
 		var unit: Dictionary = sim.entities[id]
 		var icon := AtlasTexture.new()
 		icon.atlas = field.art[unit.kind]
 		icon.region = field.frames.icon_region(unit.kind)
-		slot.icon = icon
-		slot.tooltip_text = "%s · %d/%d" % [t(unit.kind), unit.hp, unit.max_hp]
-		slot.modulate = Color("79ef86") if unit.hp / unit.max_hp > 0.66 else Color("e3c653") if unit.hp / unit.max_hp > 0.33 else Color("e56352")
+		slots.append({"icon": icon,
+			"tooltip": "%s · %d/%d" % [t(unit.kind), unit.hp, unit.max_hp],
+			"color": preload("res://scripts/tactical_theme.gd").BLUE if unit.owner == 0 else preload("res://scripts/tactical_theme.gd").RED})
+	return slots
 
 func filter_roster() -> void:
-	var games := ["", "warcraft2", "starcraft", "red_alert"]
-	for kind in roster:
-		roster[kind].visible = (game_picker.selected == 0 or sim.catalog[kind].get("game", "warcraft2") == games[game_picker.selected]) and (search.text.is_empty() or t(kind).to_lower().contains(search.text.to_lower()) or kind.contains(search.text.to_lower()))
+	catalog_ui.filter_roster()
 
 func refresh_language() -> void:
+	if catalog_ui != null: catalog_ui.refresh_language(t)
+	if hud != null: hud.refresh_language(t)
 	super.refresh_language()
-	for pair in text_widgets:
-		if pair[0] is Button: pair[0].tooltip_text = t(pair[1])
-	if team_picker != null:
-		team_picker.set_item_text(0, t("blue_team"))
-		team_picker.set_item_text(1, t("red_team"))
-	for kind in roster: roster[kind].tooltip_text = t(kind)
-	if search != null:
-		search.placeholder_text = t("search_units")
-		game_picker.set_item_text(0, t("all_games"))
-		filter_roster()
 
 func update_ui() -> void:
 	if field == null or stats == null: return
@@ -253,9 +161,7 @@ func update_ui() -> void:
 	pause_button.text = t("resume" if paused else "pause")
 	var definition: Dictionary = sim.catalog[spawn_kind]
 	roster_info.text = "%s · %s\n%s %d  ·  %s %d  ·  %s %d\n%s %.2fs  ·  %s %d" % [t(spawn_kind), t("flying" if definition.air else "ground"), t("hp"), definition.hp, t("damage"), definition.damage, t("range"), definition.reach, t("attack_rate"), definition.interval, t("armor"), definition.armor]
-	for kind in roster:
-		roster[kind].modulate = Color("f6d798") if spawn_kind == kind else Color.WHITE
-	spawn_action.text = t("cancel_placement" if placing_units else "place_units")
+	catalog_ui.refresh(spawn_kind, sim.command_owner, placing_units, roster_info.text)
 	selected_title.text = "%s: %d" % [t("selected"), field.selected.size()]
 	selected_info.text = t("control_team") + ": " + t("blue_team" if sim.command_owner == 0 else "red_team")
 	if field.selected.size() == 1 and sim.entities.has(field.selected[0]):
@@ -263,11 +169,14 @@ func update_ui() -> void:
 		selected_info.text += "\n%s · %d/%d %s · %s" % [t(unit.kind), maxi(0, int(unit.hp)), int(unit.max_hp), t("hp"), t(unit.order)]
 	if placing_units: toast.text = t("arena_place_hint")
 	elif field.attack_mode: toast.text = t("attack_hint")
+	elif field.move_mode: toast.text = t("move_hint")
 	elif toast_timer <= 0:
 		toast.text = t("arena_setup" if paused else "arena_running")
 		if not paused and sim.entities.size() > 0 and (sim.team_count(0) == 0 or sim.team_count(1) == 0):
 			toast.text = t("blue_wins" if sim.team_count(0) else "red_wins")
-	update_selection_slots()
+	hud.refresh({"counts": stats.text, "paused": paused, "speed": playback_speed,
+		"language": locale.code, "selected_title": selected_title.text,
+		"selected_info": selected_info.text, "toast": toast.text, "slots": selection_data()})
 	layout_ui()
 
 func _process(dt: float) -> void:
@@ -277,6 +186,7 @@ func select_kind(kind: String) -> void:
 	spawn_kind = kind
 	placing_units = true
 	field.attack_mode = false
+	field.move_mode = false
 
 func set_team(team: int) -> void:
 	sim.command_owner = team
@@ -307,6 +217,8 @@ func begin_battle() -> void:
 		return
 	saved_setup = {"entities": sim.entities.duplicate(true), "next_id": sim.next_id}
 	placing_units = false
+	field.attack_mode = false
+	field.move_mode = false
 	paused = false
 	sim.engage_armies()
 
@@ -327,6 +239,8 @@ func restore_setup() -> void:
 		e.windup = 0.0
 	field.selected.clear()
 	placing_units = false
+	field.attack_mode = false
+	field.move_mode = false
 	paused = true
 	accumulator = 0
 
@@ -334,6 +248,8 @@ func clear_arena() -> void:
 	sim.reset_arena()
 	field.selected.clear()
 	placing_units = false
+	field.attack_mode = false
+	field.move_mode = false
 	paused = true
 	accumulator = 0
 
@@ -364,11 +280,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if get_viewport().gui_get_focus_owner() is LineEdit: return
 	if event is InputEventKey and event.pressed and not event.echo and not modal_open:
 		match event.physical_keycode:
-			KEY_ESCAPE: placing_units = false
+			KEY_ESCAPE: placing_units = false; field.move_mode = false
 			KEY_1: set_team(0); return
 			KEY_2: set_team(1); return
 			KEY_DELETE: sim.remove_units(field.selected); field.selected.clear(); return
 			KEY_HOME: field.camera = Vector2(1056, 720); return
 			KEY_B, KEY_F: return
-			KEY_A: placing_units = false
+			KEY_A: placing_units = false; field.move_mode = false
+			KEY_S: field.move_mode = false; field.attack_mode = false
 	super._unhandled_key_input(event)

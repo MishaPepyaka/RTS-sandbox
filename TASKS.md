@@ -8,9 +8,9 @@ The coordinator owns this file; workers request assignments rather than editing 
 | FLOW-001 | done | coordinator | Document concise task intake, delegation and delivery | AGENTS.md, TASKS.md, docs/agent-workflow.md | — | Documentation links and diff checks |
 | UI-B-01 | done | coordinator | Define minimal theme and layout contract | game/scripts/tactical_theme.gd, docs/tasks/ui-b.md | — | Godot import; contrast and layout review |
 | UI-B-02 | done | catalog | Implement left catalog, team and spawn controls | game/scripts/tactical_catalog.gd, game/locales/*.json | UI-B-01 | Catalog component checks; locale parity |
-| UI-B-03 | review | hud | Implement top toolbar and bottom selection/command HUD | game/scripts/tactical_hud.gd | UI-B-01 | HUD component checks |
-| UI-B-04 | ready | — | Integrate components and move minimap to left column | game/scripts/sandbox.gd, game/scripts/main.gd, game/scripts/minimap.gd | UI-B-02, UI-B-03 | Godot integration suite |
-| UI-B-05 | ready | — | Verify input, localization and responsive layout | game/tests/test_arena.gd, tests/test_demo_catalogs.py | UI-B-04 | Godot suite; locale tests |
+| UI-B-03 | done | hud | Implement top toolbar and bottom selection/command HUD | game/scripts/tactical_hud.gd | UI-B-01 | HUD component checks |
+| UI-B-04 | review | coordinator | Integrate components and move minimap to left column | game/scripts/sandbox.gd, game/scripts/main.gd, game/scripts/minimap.gd, game/scripts/battlefield.gd | UI-B-02, UI-B-03 | Godot integration suite |
+| UI-B-05 | review | coordinator | Verify input, localization and responsive layout | game/tests/test_arena.gd, tests/test_demo_catalogs.py | UI-B-04 (coordinated integration) | Godot suite; locale tests |
 | UI-B-06 | ready | — | Review screenshots and document delivered UI | docs/sandbox.md, docs/ui-concepts.md, docs/ui-review/ | UI-B-05 | Desktop review at both sizes/languages; documentation checks |
 
 ## UI-B — Tactical Minimal

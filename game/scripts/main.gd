@@ -164,11 +164,22 @@ func close_modal() -> void:
 	modal_open = false
 
 func capture_demo() -> void:
-	select_army()
+	var args := OS.get_cmdline_user_args()
+	var language_index := args.find("--language")
+	if language_index >= 0 and language_index + 1 < args.size():
+		locale.set_language(args[language_index + 1])
+		refresh_language()
+	var size_index := args.find("--review-size")
+	if size_index >= 0 and size_index + 1 < args.size():
+		var dimensions := args[size_index + 1].split("x")
+		if dimensions.size() == 2:
+			get_window().size = Vector2i(int(dimensions[0]), int(dimensions[1]))
+	# Scene setup finishes after the parent _ready call returns.
 	await get_tree().create_timer(0.8).timeout
+	select_army()
+	update_ui()
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
-	var args := OS.get_cmdline_user_args()
 	var i := args.find("--screenshot")
 	var output := args[i + 1] if i + 1 < args.size() else "/tmp/rts-sandbox.png"
 	image.save_png(output)
