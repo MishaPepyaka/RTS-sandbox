@@ -100,3 +100,38 @@ Use at most two workers with disjoint writable files. Coordinator owns shared
 integration, test edits, queue updates and commits. Pass this brief, the selected
 PNG and only the relevant API/source locations; do not forward full chat history.
 Do not start implementation or push as part of creating this task breakdown.
+
+## Agreed native component contract
+
+Theme: `TacticalTheme.build()` returns the shared Theme; named constants BACKGROUND,
+PANEL, TEXT, MUTED, CYAN, AMBER, BLUE, RED, GAP=8, LEFT=300, TOP=56,
+BOTTOM=156, RADAR=158. Panels have 8 px padding, 13 px body text, 16 px headings,
+32 px minimum controls; 12 selection slots use 6 columns and two 40 px rows.
+At both target sizes: top (8,8,w-16,56); catalog (8,72,300,h-246);
+radar (8,h-166,300,158); field (316,72,w-324,h-244);
+bottom info (316,h-164,w-640,156); commands (w-316,h-164,308,156).
+Minimum window 1280×720. Catalog scroll area alone expands; no outer scrolling.
+
+Catalog extends PanelContainer. `configure(catalog: Dictionary, icons: Dictionary,
+translate: Callable, search_names: Dictionary)` builds controls. Public members:
+team_picker OptionButton, count_picker OptionButton, game_picker OptionButton,
+search LineEdit, roster Dictionary, roster_info Label, spawn_action Button.
+Signals: kind_chosen(kind), team_chosen(team), quantity_chosen(count),
+placement_toggled(), zone_requested(). Methods `refresh_language(translate)`,
+`filter_roster()`, `refresh(kind, team, placing, info)` preserve chosen kind while
+filtering. Icons are supplied AtlasTextures; search_names maps IDs to both-language
+names. Existing quantity choices 1,5,10,25,50,100 are preserved.
+
+HUD extends RefCounted and creates public top, footer, command_panel PanelContainers.
+`configure(translate: Callable)` creates controls; coordinator adds panels to tree.
+Public members stats, pause_button, speed_picker, language, selected_title,
+selected_info, toast, selection_grid, selection_slots. Signals `action_requested(key)`,
+`speed_chosen(value)`, `language_chosen(code)`, `slot_chosen(index)`.
+`refresh_language(translate)` updates static labels and tooltips.
+`refresh(state: Dictionary)` accepts counts text, paused, speed, language,
+selected_title, selected_info, toast, slots (array of dictionaries icon, tooltip,
+color). Slot signals retain Shift interpretation in coordinator. Actions use existing
+locale keys plus `move_order` (Move), `no_results` (catalog empty state). Coordinator
+owns shared locale additions after catalog agent finishes. HUD must use compact
+labels/tooltip secondary actions so Russian fits 308 px command panel. No component
+reads simulation or mutates application state.
